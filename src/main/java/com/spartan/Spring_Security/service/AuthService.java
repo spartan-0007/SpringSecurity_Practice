@@ -2,7 +2,9 @@ package com.spartan.Spring_Security.service;
 
 import com.spartan.Spring_Security.dto.UserRegisterRequestDto;
 import com.spartan.Spring_Security.dto.UserRegisterResponseDto;
+import com.spartan.Spring_Security.entity.Role;
 import com.spartan.Spring_Security.entity.User;
+import com.spartan.Spring_Security.repository.RoleRepository;
 import com.spartan.Spring_Security.repository.UserRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -12,9 +14,11 @@ import org.springframework.stereotype.Service;
 public class AuthService {
 
     private UserRepository userRepository;
+    private RoleRepository roleRepository;
     private PasswordEncoder passwordEncoder=new BCryptPasswordEncoder();
 
-    public AuthService(UserRepository userRepository){
+    public AuthService(UserRepository userRepository,RoleRepository roleRepository){
+        this.roleRepository=roleRepository;
 
         this.userRepository=userRepository;
 //this.passwordEncoder=passwordEncoder;
@@ -29,6 +33,9 @@ public UserRegisterResponseDto register(UserRegisterRequestDto registerRequestDt
     user.setUsername(registerRequestDto.getUsername());
     user.setPassword(passwordEncoder.encode(registerRequestDto.getPassword()));
     user.setEnabled(true);
+
+    Role role=roleRepository.findByName("adMImmiomm").get();
+    user.getRoles().add(role);
 
     userRepository.save(user);
 
