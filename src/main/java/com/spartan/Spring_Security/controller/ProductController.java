@@ -27,12 +27,12 @@ public class ProductController {
 
         return ResponseEntity.ok("Product Fetched Successfully");
    }
-
-   @GetMapping("/csrf")
-    public CsrfToken getToken(CsrfToken csrfToken){
-
-        return csrfToken;
-    }
+//
+//   @GetMapping("/csrf")
+//    public CsrfToken getToken(CsrfToken csrfToken){
+//
+//        return csrfToken;
+//    }
 
 
 

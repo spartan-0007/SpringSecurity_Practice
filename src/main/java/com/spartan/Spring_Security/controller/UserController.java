@@ -6,6 +6,7 @@ import com.spartan.Spring_Security.dto.UserRegisterResponseDto;
 import com.spartan.Spring_Security.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -29,9 +30,9 @@ public class UserController {
 
 
     @GetMapping("/login")
-    public String Login(){
+    public String Login(Authentication authentication){
 
-        return "Login Successfull";
+        return "Login Successfull for user : "+ authentication.getName() + " ";
     }
 
     @PostMapping("/register")

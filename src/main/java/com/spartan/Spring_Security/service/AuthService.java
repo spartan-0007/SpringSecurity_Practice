@@ -15,11 +15,11 @@ public class AuthService {
 
     private UserRepository userRepository;
     private RoleRepository roleRepository;
-    private PasswordEncoder passwordEncoder=new BCryptPasswordEncoder();
+    private PasswordEncoder passwordEncoder;
 
-    public AuthService(UserRepository userRepository,RoleRepository roleRepository){
+    public AuthService(UserRepository userRepository,RoleRepository roleRepository,PasswordEncoder passwordEncoder){
         this.roleRepository=roleRepository;
-
+        this.passwordEncoder=passwordEncoder;
         this.userRepository=userRepository;
 //this.passwordEncoder=passwordEncoder;
     }
@@ -34,7 +34,7 @@ public UserRegisterResponseDto register(UserRegisterRequestDto registerRequestDt
     user.setPassword(passwordEncoder.encode(registerRequestDto.getPassword()));
     user.setEnabled(true);
 
-    Role role=roleRepository.findByName("adMImmiomm").get();
+    Role role=roleRepository.findByName("USER").get();
     user.getRoles().add(role);
 
     userRepository.save(user);
